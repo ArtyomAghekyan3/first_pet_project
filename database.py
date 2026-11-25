@@ -59,7 +59,7 @@ def delete_user(user_id: int,session:sessionDep):
     return {"message":"User deleted successfully","user_id":user_id}
 
     
-def update_user(user_id: int, data: dict, session: sessionDep,use):  
+def update_user(user_id: int, data: dict, session: sessionDep):  
     user = get_user(user_id=user_id, session=session)
     for field, value in data.items():
         setattr(user, field, value)
