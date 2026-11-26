@@ -1,7 +1,7 @@
 from .embeddings import embed_texts
 from moduls import ChunkModel, DocumentsModel
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session,contains_eager
 
 
 
@@ -21,12 +21,12 @@ def search_similar_chunks(
     )
 
     # 3. Создаём SQL-запрос
+   
+
     stmt = (
-        select(
-            ChunkModel,
-            distance.label("distance")
-        )
+        select(ChunkModel, distance.label("distance"))
         .join(ChunkModel.document)
+        .options(contains_eager(ChunkModel.document))
         .where(DocumentsModel.owner_id == owner_id)
         .order_by(distance.asc())
         .limit(limit)

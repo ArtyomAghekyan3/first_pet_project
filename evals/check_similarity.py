@@ -1,11 +1,22 @@
+"""
+Проверка поиска по чанкам (без LLM, быстро и бесплатно).
+
+Запуск из корня проекта:
+    python evals/check_similarity.py
+"""
 import json
+import sys
 from collections import defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # чтобы работало из папки evals
 
 from sqlalchemy import select
 
-from database import new_session        
+from database import new_session
 from moduls import ChunkModel, DocumentsModel
-from rag.retrieval import search_similar_chunks 
+from rag.embeddings import _model
+from rag.retrieval import search_similar_chunks
 
 QUOTES = str.maketrans({"«": '"', "»": '"', "“": '"', "”": '"', "„": '"',
                         "–": "-", "—": "-", "−": "-"})
@@ -21,12 +32,13 @@ def norm_quote(s: str) -> str:
 
 
 def requirements(q) -> list[tuple[str, str]]:
+    """Список (документ, цитата). Пустой список = в документах ответа нет."""
     ev = q["evidence"]
+    if not ev or not q["doc_title"]:
+        return []
     if isinstance(ev, str):
         return [(q["doc_title"], norm_quote(ev))]
-    if isinstance(ev, list) and all(isinstance(x, dict) for x in ev):
-        return [(x["doc_title"], norm_quote(x["quote"])) for x in ev]
-    raise ValueError(f"Неизвестный формат evidence у вопроса {q['id']}")
+    return [(x["doc_title"], norm_quote(x["quote"])) for x in ev]
 
 
 def load_chunks(session, owner_id) -> dict[str, list[str]]:
@@ -37,67 +49,118 @@ def load_chunks(session, owner_id) -> dict[str, list[str]]:
     )
     by_title = defaultdict(list)
     for title, content in session.execute(stmt):
-        by_title[title].append(norm(content))
+        by_title[title].append(content)
     return by_title
 
 
-def run_eval(owner_id: int, path="evals/questions.json", k=3):
-    questions = json.load(open(path, encoding="utf-8"))
-    single, multi = [], []  # ранги по каждому вопросу
-    chunking_fail, retrieval_fail, skipped = [], [], []
+def n_tokens(text: str) -> int:
+    return len(_model.tokenizer(text)["input_ids"])
+
+
+def median(values: list[float]) -> float:
+    return sorted(values)[len(values) // 2]
+
+
+def run_eval(owner_id: int = 1, path: str = "evals/questions.json", k: int = 5, deep: int = 50):
+    questions = json.load(open(path, encoding="utf-8-sig"))
+    max_seq = _model.max_seq_length
+
+    single, multi = [], []                    # single: (ранг, цитата_за_окном), multi: список рангов
+    chunking_fail, retrieval_fail = [], []
+    gold_dist, unanswerable_dist = [], []     # для подбора порога
 
     with new_session() as session:
         chunks_by_title = load_chunks(session, owner_id)
+        all_chunks = [c for chunks in chunks_by_title.values() for c in chunks]
+        too_long = sum(n_tokens(c) > max_seq for c in all_chunks)
 
         for q in questions:
             reqs = requirements(q)
+            result = search_similar_chunks(session, q["question"], owner_id, limit=deep)
+
+            # вопрос без ответа: запоминаем расстояние до лучшего чанка
             if not reqs:
-                skipped.append(q["id"])  # вопросы без ответа в документах
+                unanswerable_dist.append(result[0][1])
                 continue
 
-            # 1) есть ли каждая цитата хоть в одном чанке в БД
-            missing = [
-                t for t, quote in reqs
-                if not any(quote in c for c in chunks_by_title.get(t, []))
-            ]
+            # 1) лежит ли каждая цитата целиком в одном чанке
+            missing = [t for t, quote in reqs
+                       if not any(quote in norm(c) for c in chunks_by_title.get(t, []))]
             if missing:
                 chunking_fail.append((q["id"], missing))
                 continue
 
-            # 2) где в выдаче находится каждая цитата
-            result = search_similar_chunks(session, q["question"], owner_id, limit=3)
-            ranks = []
-            for t, quote in reqs:
-                ranks.append(next(
+            # 2) на каком месте выдачи стоит каждая цитата, и видит ли её модель эмбеддингов
+            ranks, outside = [], False
+            for title, quote in reqs:
+                rank = next(
                     (i for i, (chunk, _) in enumerate(result, 1)
-                     if chunk.document.title == t and quote in norm(chunk.content)),
+                     if chunk.document.title == title and quote in norm(chunk.content)),
                     None,
-                ))
-            if any(r is None for r in ranks):
-                retrieval_fail.append((q["id"], ranks))
-            (single if len(reqs) == 1 else multi).append(ranks)
+                )
+                ranks.append(rank)
+                if rank:
+                    gold_dist.append(result[rank - 1][1])
 
-    print(f"Пропущено без evidence: {skipped}")
-    print(f"Чанкинг/текст (цитаты нет в БД): {chunking_fail}\n")
+                holder = norm(next(c for c in chunks_by_title[title] if quote in norm(c)))
+                end = holder.find(quote) + len(quote)
+                if n_tokens(holder[:end]) > max_seq:
+                    outside = True  # конец цитаты за пределами окна эмбеддинга
+
+            if any(r is None or r > k for r in ranks):
+                top3 = [(chunk.document.title, round(d, 3), chunk.content[:80].replace("\n", " "))
+                        for chunk, d in result[:3]]
+                retrieval_fail.append((q["id"], q["question"], ranks, top3))
+
+            if len(reqs) == 1:
+                single.append((ranks[0], outside))
+            else:
+                multi.append(ranks)
+
+    # ------------------------------------------------------------ отчёт
+    print(f"\nЧанков в БД: {len(all_chunks)}. Окно модели эмбеддингов: {max_seq} токенов.")
+    print(f"Чанков длиннее окна (хвост не попадает в эмбеддинг): {too_long}/{len(all_chunks)}")
+
+    print(f"\n== Этап 1. Чанкинг: цитата не лежит целиком ни в одном чанке: {len(chunking_fail)} ==")
+    for q_id, docs in chunking_fail:
+        print(f"  вопрос {q_id}: {docs}")
 
     if single:
-        r = [x[0] for x in single]
-        n = len(r)
-        print(f"== Обычные вопросы: {n} (только те, где цитата есть в БД) ==")
-        print(f"Hit@1: {sum(x == 1 for x in r) / n:.0%}")
-        print(f"Hit@{k}: {sum(x is not None for x in r) / n:.0%}")
-        print(f"MRR:   {sum(1 / x for x in r if x) / n:.2f}")
+        ranks = [r for r, _ in single]
+        n = len(ranks)
+        print(f"\n== Этап 2. Поиск, обычные вопросы: {n} (k={k}) ==")
+        print(f"Hit@1:  {sum(r == 1 for r in ranks) / n:.0%}")
+        print(f"Hit@{k}:  {sum(r is not None and r <= k for r in ranks) / n:.0%}")
+        print(f"MRR:    {sum(1 / r for r in ranks if r) / n:.2f}")
+        print(f"Нет даже в топ-{deep}: {sum(r is None for r in ranks)}")
+
+        for name, flag in (("цитата внутри окна", False), ("цитата за окном", True)):
+            group = [r for r, outside in single if outside == flag]
+            if group:
+                hit = sum(r is not None and r <= k for r in group)
+                print(f"  {name}: {len(group)} вопросов, Hit@{k} {hit / len(group):.0%}")
 
     if multi:
         n = len(multi)
         print(f"\n== Multi-hop: {n} ==")
-        print(f"Все куски в топ-{k}: "
-              f"{sum(all(x is not None for x in rs) for rs in multi) / n:.0%}")
-        print(f"Хотя бы один кусок на 1-м месте: "
-              f"{sum(1 in rs for rs in multi) / n:.0%}")
+        print(f"Все куски в топ-{k}: {sum(all(r is not None and r <= k for r in rs) for rs in multi) / n:.0%}")
+        print(f"Хотя бы один кусок на 1-м месте: {sum(1 in rs for rs in multi) / n:.0%}")
 
-    print(f"\nЧанк есть, но поиск не нашёл (id, ранги): {retrieval_fail}")
+    print(f"\n== Промахи (нужного чанка нет в топ-{k}): {len(retrieval_fail)} ==")
+    for q_id, question, ranks, top3 in retrieval_fail:
+        print(f"[{q_id}] {question}")
+        print(f"   ранги нужных кусков: {ranks}")
+        for title, d, preview in top3:
+            print(f"   нашёл: {title} d={d} {preview!r}")
+
+    if gold_dist and unanswerable_dist:
+        print("\n== Этап 3. Порог релевантности (cosine distance, меньше = ближе) ==")
+        print(f"Нужные чанки:      min {min(gold_dist):.2f}, медиана {median(gold_dist):.2f}, max {max(gold_dist):.2f}")
+        print(f"Вопросы без ответа (лучший чанк): min {min(unanswerable_dist):.2f}, "
+              f"медиана {median(unanswerable_dist):.2f}, max {max(unanswerable_dist):.2f}")
+        print("Если max у нужных меньше min у вопросов без ответа, порог можно поставить между ними.")
+        print("Если диапазоны пересекаются, одним порогом вопрос не решить.")
 
 
 if __name__ == "__main__":
-    run_eval(owner_id=1)
+    run_eval(owner_id=2)

@@ -11,9 +11,7 @@ engine=create_engine(settings.database_url,echo=False)
 
 new_session=sessionmaker(engine,expire_on_commit=False)
 
-
-
-        
+ 
 def get_db():
     with new_session() as session:
         yield session

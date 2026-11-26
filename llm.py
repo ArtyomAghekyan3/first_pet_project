@@ -1,11 +1,13 @@
 from rag.sys_prompt import prompt
 from openai import AsyncOpenAI
-from sqlalchemy.ext.asyncio import AsyncSession
 import re
 from config import settings
 from history import get_history, save_exchange
 from rag.retrieval import search_similar_chunks
 import time
+import asyncio
+from sqlalchemy.orm import Session
+
 
 
 
@@ -22,8 +24,9 @@ system_prompt = prompt
 async def stream_response_from_llm(
     session_id: str,
     content: str,
-    session: AsyncSession,
-    owner_id: int
+    session: Session,
+    owner_id: int,
+    limit: int = 5
 ):
     start = time.perf_counter()
 
@@ -31,27 +34,23 @@ async def stream_response_from_llm(
     history = await get_history(session_id, owner_id=owner_id, limit=5)
 
     # 2. Ищем похожие чанки в PostgreSQL
-    chunks =  search_similar_chunks(
-        session=session,
-        query=content,
-        limit=5,
-        owner_id=owner_id
-    )
+    chunks = await asyncio.to_thread(
+    search_similar_chunks,
+    session=session,
+    query=content,
+    owner_id=owner_id,
+    limit=limit,
+)
+
 
     # 3. Формируем контекст из найденных чанков
+    # контекст для промпта (заодно сразу нумеруем фрагменты)
     context_parts = []
-
-    for chunk, similarity in chunks:
+    for i, (chunk, distance) in enumerate(chunks, start=1):
         context_parts.append(
-            f"""
-            Document ID: {chunk.document_id}
-            Chunk ID: {chunk.id}
-            Similarity: {similarity:.4f}
-            Content:
-            {chunk.content}
-            """
-        )
-
+        f"[{i}] (document: {chunk.document.title}, relevance: {1 - distance:.2f})\n"
+        f"{chunk.content}"
+    )
     context = "\n\n".join(context_parts)
 
     # 4. Формируем сообщения для DeepSeek
@@ -89,11 +88,11 @@ async def stream_response_from_llm(
     )
 
     # 6. Получаем ответ частями
-    async for chunk in stream:
+    async for event in stream:
 
-        if chunk.usage is not None:
+        if event.usage is not None:
             elapsed = time.perf_counter() - start
-            u = chunk.usage
+            u = event.usage
 
             with open("notes/llm_usage.log", "a") as f:
                 f.write(
@@ -104,10 +103,10 @@ async def stream_response_from_llm(
                     f"time={elapsed:.2f}s\n"
                 )
 
-            yield "usage", chunk.usage.model_dump()
+            yield "usage", event.usage.model_dump()
 
-        if chunk.choices:
-            delta = chunk.choices[0].delta
+        if event.choices:
+            delta = event.choices[0].delta
             if delta.content:
                 answer_parts.append(delta.content)
 
@@ -119,16 +118,16 @@ async def stream_response_from_llm(
 
     # 8. Источники: только реально процитированные и существующие номера
     cited = {int(n) for n in CITATION_RE.findall(answer)}
+    # источники
     sources = [
-        {
-            "ref": i,
-            "document_id": chunk.document_id,
-            "document": chunk.document.title,
-            "chunk_index": chunk.chunk_id,
-            
-            "similarity": round(1-similarity, 4),
-        }
-        for i, (chunk, similarity) in enumerate(chunks, start=1)
+    {
+        "ref": i,
+        "document_id": chunk.document_id,
+        "document": chunk.document.title,
+        "chunk_index": chunk.chunk_id,
+        "similarity": round(1 - distance, 4),
+    }
+        for i, (chunk, distance) in enumerate(chunks, start=1)
         if i in cited
     ]
     yield "sources", sources
