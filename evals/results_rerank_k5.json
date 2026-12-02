@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "questions_file": "evals/questions.json",
+    "k": 5,
+    "owner_id": 5,
+    "judge_model": "deepseek-flash"
+  },
+  "mode": "rerank",
+  "summary": {
+    "total": 2,
+    "ok": 2,
+    "errors": 0,
+    "judge_failed": 0,
+    "k": 5,
+    "answer_correct": {
+      "factual": {
+        "correct": 2,
+        "judged": 2
+      }
+    },
+    "answer_correct_total": {
+      "correct": 2,
+      "judged": 2
+    },
+    "retrieval_single": {
+      "n": 2,
+      "hit@1": 2,
+      "hit@5": 2,
+      "mrr": 1.0
+    },
+    "retrieval_multi": {
+      "n": 0,
+      "all_docs_in_top5": 0,
+      "any_doc": 0
+    },
+    "cited_expected_docs": {
+      "hit": 2,
+      "n": 2
+    },
+    "unanswerable_with_citations": {
+      "with_citations": 0,
+      "n": 0
+    },
+    "latency_avg_sec": 41.06,
+    "latency_p95_sec": 48.73,
+    "tokens_total": 2736
+  },
+  "rows": [
+    {
+      "id": 1,
+      "type": "factual",
+      "question": "До какого времени работает поддержка ДомСтор?",
+      "doc_title": "about.md",
+      "evidence": "Служба поддержки работает ежедневно с 08:00 до 23:00.",
+      "reference_answer": "Ежедневно с 08:00 до 23:00.",
+      "actual_answer": "Служба поддержки ДомСтор работает ежедневно с 08:00 до 23:00 [1][5].",
+      "retrieved_docs": [
+        "about.md",
+        "email_05.txt",
+        "home.md",
+        "email_01.txt",
+        "support_escalation.md"
+      ],
+      "cited_docs": [
+        "about.md",
+        "support_escalation.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 101,
+          "document": "about.md",
+          "chunk_index": "101:0",
+          "similarity": 0.4519
+        },
+        {
+          "ref": 5,
+          "document_id": 125,
+          "document": "support_escalation.md",
+          "chunk_index": "125:0",
+          "similarity": 0.5726
+        }
+      ],
+      "usage": {
+        "completion_tokens": 110,
+        "prompt_tokens": 1099,
+        "total_tokens": 1209,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 80,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 896,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 896,
+        "prompt_cache_miss_tokens": 203
+      },
+      "latency_sec": 33.39,
+      "judge_correct": true,
+      "judge_reason": "The actual answer states the same support hours as the reference: daily from 08:00 to 23:00.",
+      "expected_docs": [
+        "about.md"
+      ],
+      "ranks": {
+        "about.md": 1
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 2,
+      "type": "factual",
+      "question": "Если я заказал курьерскую доставку в Москве до 20:00, когда ждать заказ?",
+      "doc_title": "delivery.md",
+      "evidence": "Москва и Санкт-Петербург: на следующий день при заказе до 20:00.",
+      "reference_answer": "На следующий день.",
+      "actual_answer": "При заказе курьерской доставки в Москве до 20:00 заказ привезут на следующий день [1].",
+      "retrieved_docs": [
+        "delivery.md",
+        "support_escalation.md",
+        "kb_01_where_is_my_order.md",
+        "email_02.txt",
+        "customers.csv"
+      ],
+      "cited_docs": [
+        "delivery.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 103,
+          "document": "delivery.md",
+          "chunk_index": "103:0",
+          "similarity": 0.6964
+        }
+      ],
+      "usage": {
+        "completion_tokens": 76,
+        "prompt_tokens": 1451,
+        "total_tokens": 1527,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 44,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 1280,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 171
+      },
+      "latency_sec": 48.726,
+      "judge_correct": true,
+      "judge_reason": "Actual answer states the order will arrive the next day, matching the reference.",
+      "expected_docs": [
+        "delivery.md"
+      ],
+      "ranks": {
+        "delivery.md": 1
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    }
+  ]
+}

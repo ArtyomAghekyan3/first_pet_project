@@ -29,12 +29,13 @@ from uuid import uuid4
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))  # чтобы работало `python evals/eval_rag.py`
 
-from sqlalchemy import delete  # noqa: E402
+from sqlalchemy import delete  
 
-from database import new_session  # noqa: E402
-from llm import client, stream_response_from_llm  # noqa: E402
-from moduls import ChatMessageModel  # noqa: E402
-from rag.retrieval import search_similar_chunks  # noqa: E402
+from database import new_session  
+from llm import client, stream_response_from_llm  
+from moduls import ChatMessageModel  
+from rag.retrieval import search_similar_chunks  
+import rag.retrieval as retrieval    
 
 JUDGE_MODEL = "deepseek-flash"
 
@@ -334,6 +335,8 @@ def cleanup_eval_history(owner_id: int) -> None:
 
 
 async def main(args: argparse.Namespace) -> None:
+    retrieval.DEFAULT_MODE = args.mode
+
     questions_path = ROOT / args.questions
     out_path = ROOT / args.output
 
@@ -359,6 +362,7 @@ async def main(args: argparse.Namespace) -> None:
                 {
                     "meta": {"questions_file": args.questions, "k": args.limit,
                              "owner_id": args.owner_id, "judge_model": JUDGE_MODEL},
+                             "mode": args.mode,
                     "summary": summarize(rows, args.limit),
                     "rows": rows,
                 },
@@ -390,11 +394,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Оценка RAG")
     parser.add_argument("--questions", default="evals/questions.json")
     parser.add_argument("--output", default="evals/results.json")
-    parser.add_argument("--owner-id", type=int, default=2)
+    parser.add_argument("--owner-id", type=int, default=5)
     parser.add_argument("--limit", type=int, default=5, help="сколько чанков берём из поиска (k)")
     parser.add_argument("--concurrency", type=int, default=2)
     parser.add_argument("--resume", action="store_true",
                         help="пропустить уже успешно оценённые вопросы из output-файла")
+    parser.add_argument("--mode", choices=["vector", "keyword", "hybrid", "rerank"], default="vector")
     parser.add_argument("--keep-history", action="store_true",
                         help="не удалять eval-сообщения из chat_messages")
     asyncio.run(main(parser.parse_args()))

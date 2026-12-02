@@ -1,0 +1,2747 @@
+{
+  "meta": {
+    "questions_file": "evals/questions.json",
+    "k": 5,
+    "owner_id": 5,
+    "judge_model": "deepseek-flash"
+  },
+  "mode": "keyword",
+  "summary": {
+    "total": 40,
+    "ok": 40,
+    "errors": 0,
+    "judge_failed": 0,
+    "k": 5,
+    "answer_correct": {
+      "factual": {
+        "correct": 17,
+        "judged": 20
+      },
+      "semantic": {
+        "correct": 6,
+        "judged": 8
+      },
+      "multi_hop": {
+        "correct": 3,
+        "judged": 5
+      },
+      "unanswerable": {
+        "correct": 6,
+        "judged": 7
+      }
+    },
+    "answer_correct_total": {
+      "correct": 32,
+      "judged": 40
+    },
+    "retrieval_single": {
+      "n": 28,
+      "hit@1": 16,
+      "hit@5": 24,
+      "mrr": 0.655
+    },
+    "retrieval_multi": {
+      "n": 5,
+      "all_docs_in_top5": 3,
+      "any_doc": 5
+    },
+    "cited_expected_docs": {
+      "hit": 28,
+      "n": 33
+    },
+    "unanswerable_with_citations": {
+      "with_citations": 4,
+      "n": 7
+    },
+    "latency_avg_sec": 25.6,
+    "latency_p95_sec": 52.87,
+    "tokens_total": 70355
+  },
+  "rows": [
+    {
+      "id": 1,
+      "type": "factual",
+      "question": "До какого времени работает поддержка ДомСтор?",
+      "doc_title": "about.md",
+      "evidence": "Служба поддержки работает ежедневно с 08:00 до 23:00.",
+      "reference_answer": "Ежедневно с 08:00 до 23:00.",
+      "actual_answer": "Служба поддержки ДомСтор работает ежедневно с 08:00 до 23:00 [1].",
+      "retrieved_docs": [
+        "about.md",
+        "delivery.md",
+        "delivery.md",
+        "email_00_internal_2024_OUTDATED.txt",
+        "email_01.txt"
+      ],
+      "cited_docs": [
+        "about.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 101,
+          "document": "about.md",
+          "chunk_index": "101:0",
+          "similarity": 0.4519
+        }
+      ],
+      "usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 996,
+        "total_tokens": 1063,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 39,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 996
+      },
+      "latency_sec": 1.427,
+      "judge_correct": true,
+      "judge_reason": "The actual answer states the same hours: daily 08:00 to 23:00.",
+      "expected_docs": [
+        "about.md"
+      ],
+      "ranks": {
+        "about.md": 1
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 2,
+      "type": "factual",
+      "question": "Если я заказал курьерскую доставку в Москве до 20:00, когда ждать заказ?",
+      "doc_title": "delivery.md",
+      "evidence": "Москва и Санкт-Петербург: на следующий день при заказе до 20:00.",
+      "reference_answer": "На следующий день.",
+      "actual_answer": "При заказе курьерской доставки в Москве до 20:00 заказ привезут на следующий день [1].",
+      "retrieved_docs": [
+        "delivery.md",
+        "kb_01_where_is_my_order.md",
+        "email_02.txt",
+        "tickets.csv",
+        "customers.csv"
+      ],
+      "cited_docs": [
+        "delivery.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 103,
+          "document": "delivery.md",
+          "chunk_index": "103:0",
+          "similarity": 0.6964
+        }
+      ],
+      "usage": {
+        "completion_tokens": 91,
+        "prompt_tokens": 1562,
+        "total_tokens": 1653,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 59,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 256,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1306
+      },
+      "latency_sec": 1.711,
+      "judge_correct": true,
+      "judge_reason": "The actual answer states the order arrives the next day, matching the reference.",
+      "expected_docs": [
+        "delivery.md"
+      ],
+      "ranks": {
+        "delivery.md": 1
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 3,
+      "type": "factual",
+      "question": "Сколько стоит обычная курьерская доставка, если заказ меньше 5000 рублей?",
+      "doc_title": "delivery.md",
+      "evidence": "Стоимость 299 ₽, бесплатно при сумме заказа от 5000 ₽.",
+      "reference_answer": "299 ₽.",
+      "actual_answer": "Обычная курьерская доставка стоит **299 ₽**, если сумма заказа меньше 5000 ₽ [1].",
+      "retrieved_docs": [
+        "delivery.md",
+        "kb_01_where_is_my_order.md",
+        "email_02.txt",
+        "kb_02_change_address.md",
+        "payment_and_promo.md"
+      ],
+      "cited_docs": [
+        "delivery.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 103,
+          "document": "delivery.md",
+          "chunk_index": "103:0",
+          "similarity": 0.5482
+        }
+      ],
+      "usage": {
+        "completion_tokens": 100,
+        "prompt_tokens": 1102,
+        "total_tokens": 1202,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 71,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1102
+      },
+      "latency_sec": 3.492,
+      "judge_correct": true,
+      "judge_reason": "The actual answer states the same price of 299 ₽ for orders under 5000 ₽.",
+      "expected_docs": [
+        "delivery.md"
+      ],
+      "ranks": {
+        "delivery.md": 1
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 4,
+      "type": "factual",
+      "question": "Что нужно показать, чтобы забрать заказ из пункта выдачи?",
+      "doc_title": "kb_05_pickup_point.md",
+      "evidence": "Нужен код из SMS и паспорт.",
+      "reference_answer": "Код из SMS и паспорт.",
+      "actual_answer": "В предоставленном контексте нет информации о том, что нужно показать для получения заказа из пункта выдачи. Данные содержат только сведения о заказах (номер, клиент, категория, сумма, способ доставки, статус, дата) и не описывают правила выдачи.",
+      "retrieved_docs": [
+        "orders.csv",
+        "orders.csv",
+        "orders.csv",
+        "orders.csv",
+        "orders.csv"
+      ],
+      "cited_docs": [],
+      "sources": [],
+      "usage": {
+        "completion_tokens": 136,
+        "prompt_tokens": 2122,
+        "total_tokens": 2258,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 67,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2122
+      },
+      "latency_sec": 3.808,
+      "judge_correct": false,
+      "judge_reason": "The reference gives a definite answer (SMS code and passport), but the actual answer says the information is missing.",
+      "expected_docs": [
+        "kb_05_pickup_point.md"
+      ],
+      "ranks": {
+        "kb_05_pickup_point.md": null
+      },
+      "retrieval_all": false,
+      "retrieval_any": false,
+      "best_rank": null,
+      "cited_all": false,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 5,
+      "type": "factual",
+      "question": "В каком городе живёт клиент с customer_id 1 и какой у него уровень программы лояльности?",
+      "doc_title": "customers.csv",
+      "evidence": "1,Ольга Смирнов,Новосибирск,Базовый,2020-09-04",
+      "reference_answer": "Клиент с customer_id 1 указан в Новосибирске; его уровень — «Базовый».",
+      "actual_answer": "Клиент с customer_id 1 живёт в **Новосибирске**, его уровень программы лояльности — **Базовый** [3].",
+      "retrieved_docs": [
+        "loyalty.md",
+        "tickets.csv",
+        "customers.csv",
+        "orders.csv",
+        "tickets.csv"
+      ],
+      "cited_docs": [
+        "customers.csv"
+      ],
+      "sources": [
+        {
+          "ref": 3,
+          "document_id": 102,
+          "document": "customers.csv",
+          "chunk_index": "102:0",
+          "similarity": 0.6126
+        }
+      ],
+      "usage": {
+        "completion_tokens": 113,
+        "prompt_tokens": 1972,
+        "total_tokens": 2085,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 78,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1972
+      },
+      "latency_sec": 5.619,
+      "judge_correct": true,
+      "judge_reason": "The actual answer matches the reference: Novosibirsk and Basic loyalty level.",
+      "expected_docs": [
+        "customers.csv"
+      ],
+      "ranks": {
+        "customers.csv": 3
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 3,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 6,
+      "type": "factual",
+      "question": "Сколько времени даётся на возврат товара надлежащего качества?",
+      "doc_title": "returns.md",
+      "evidence": "Покупатель может вернуть товар надлежащего качества в течение 14 дней с момента получения.",
+      "reference_answer": "14 дней с момента получения.",
+      "actual_answer": "На возврат товара надлежащего качества даётся **14 дней с момента получения** — согласно действующему регламенту [1]. В письме 2024 года указано 10 дней [2], но приоритет имеет актуальный регламент [1].",
+      "retrieved_docs": [
+        "returns.md",
+        "email_00_internal_2024_OUTDATED.txt",
+        "tickets.csv",
+        "email_05.txt",
+        "tickets.csv"
+      ],
+      "cited_docs": [
+        "returns.md",
+        "email_00_internal_2024_OUTDATED.txt"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 123,
+          "document": "returns.md",
+          "chunk_index": "123:0",
+          "similarity": 0.7541
+        },
+        {
+          "ref": 2,
+          "document_id": 104,
+          "document": "email_00_internal_2024_OUTDATED.txt",
+          "chunk_index": "104:0",
+          "similarity": 0.6859
+        }
+      ],
+      "usage": {
+        "completion_tokens": 290,
+        "prompt_tokens": 1608,
+        "total_tokens": 1898,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 228,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 256,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1352
+      },
+      "latency_sec": 6.718,
+      "judge_correct": true,
+      "judge_reason": "The actual answer states the same key fact: 14 days from receipt.",
+      "expected_docs": [
+        "returns.md"
+      ],
+      "ranks": {
+        "returns.md": 1
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 7,
+      "type": "factual",
+      "question": "Какие товары нельзя вернуть, если упаковка уже вскрыта?",
+      "doc_title": "returns.md",
+      "evidence": "Не подлежат возврату: нижнее бельё, косметика и парфюмерия со вскрытой упаковкой, средства личной гигиены, товары, изготовленные на заказ.",
+      "reference_answer": "В частности, косметику и парфюмерию со вскрытой упаковкой; также нижнее бельё, средства личной гигиены и товары на заказ.",
+      "actual_answer": "Не подлежат возврату: нижнее бельё, косметика и парфюмерия со вскрытой упаковкой, средства личной гигиены, а также товары, изготовленные на заказ [1].",
+      "retrieved_docs": [
+        "returns.md",
+        "email_01.txt",
+        "home.md",
+        "kb_03_refund_timing.md",
+        "kb_07_defective_item.md"
+      ],
+      "cited_docs": [
+        "returns.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 123,
+          "document": "returns.md",
+          "chunk_index": "123:0",
+          "similarity": 0.6292
+        }
+      ],
+      "usage": {
+        "completion_tokens": 285,
+        "prompt_tokens": 1003,
+        "total_tokens": 1288,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 232,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 256,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 747
+      },
+      "latency_sec": 8.195,
+      "judge_correct": true,
+      "judge_reason": "The actual answer lists the same non-returnable categories as the reference, including cosmetics/perfume with opened packaging, underwear, personal hygiene items, and custom-made goods.",
+      "expected_docs": [
+        "returns.md"
+      ],
+      "ranks": {
+        "returns.md": 1
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 8,
+      "type": "factual",
+      "question": "Через сколько дней после поступления возврата на склад должны вернуть деньги?",
+      "doc_title": "kb_03_refund_timing.md",
+      "evidence": "Деньги возвращаются в течение 7 рабочих дней после того, как товар поступил на склад.",
+      "reference_answer": "В течение 7 рабочих дней.",
+      "actual_answer": "Деньги должны вернуть в течение **7 рабочих дней** после поступления товара на склад [2][3]. Если оплата была картой, банк может обрабатывать возврат ещё до **5 рабочих дней** [3].",
+      "retrieved_docs": [
+        "email_01.txt",
+        "returns.md",
+        "kb_03_refund_timing.md",
+        "delivery.md",
+        "email_00_internal_2024_OUTDATED.txt"
+      ],
+      "cited_docs": [
+        "returns.md",
+        "kb_03_refund_timing.md"
+      ],
+      "sources": [
+        {
+          "ref": 2,
+          "document_id": 123,
+          "document": "returns.md",
+          "chunk_index": "123:0",
+          "similarity": 0.6943
+        },
+        {
+          "ref": 3,
+          "document_id": 114,
+          "document": "kb_03_refund_timing.md",
+          "chunk_index": "114:0",
+          "similarity": 0.8731
+        }
+      ],
+      "usage": {
+        "completion_tokens": 223,
+        "prompt_tokens": 1170,
+        "total_tokens": 1393,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 171,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1170
+      },
+      "latency_sec": 9.822,
+      "judge_correct": true,
+      "judge_reason": "The actual answer states the same key fact: money must be refunded within 7 business days after the return arrives at the warehouse.",
+      "expected_docs": [
+        "kb_03_refund_timing.md"
+      ],
+      "ranks": {
+        "kb_03_refund_timing.md": 3
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 3,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 9,
+      "type": "factual",
+      "question": "Если я платил картой, сколько ещё может занять возврат со стороны банка?",
+      "doc_title": "kb_03_refund_timing.md",
+      "evidence": "Если платили картой, банк может провести возврат ещё до 5 рабочих дней.",
+      "reference_answer": "До 5 дополнительных рабочих дней.",
+      "actual_answer": "Со стороны банка возврат по карте может занять **ещё до 5 рабочих дней** [1].",
+      "retrieved_docs": [
+        "kb_03_refund_timing.md",
+        "returns.md",
+        "payment_and_promo.md",
+        "tickets.csv",
+        "tickets.csv"
+      ],
+      "cited_docs": [
+        "kb_03_refund_timing.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 114,
+          "document": "kb_03_refund_timing.md",
+          "chunk_index": "114:0",
+          "similarity": 0.6655
+        }
+      ],
+      "usage": {
+        "completion_tokens": 198,
+        "prompt_tokens": 1660,
+        "total_tokens": 1858,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 173,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 128,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1532
+      },
+      "latency_sec": 10.558,
+      "judge_correct": true,
+      "judge_reason": "The actual answer states the same key fact: up to 5 additional business days for the bank-side refund.",
+      "expected_docs": [
+        "kb_03_refund_timing.md"
+      ],
+      "ranks": {
+        "kb_03_refund_timing.md": 1
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 10,
+      "type": "factual",
+      "question": "Какая гарантия действует на крупную бытовую технику?",
+      "doc_title": "warranty.md",
+      "evidence": "На крупную бытовую технику: 24 месяца.",
+      "reference_answer": "24 месяца.",
+      "actual_answer": "В предоставленном контексте нет информации о гарантии на крупную бытовую технику — документ содержит только данные о заказах (идентификаторы, категории товаров, суммы, способ доставки, статус и даты), но не условия гарантии. Ответить на ваш вопрос на основе этих данных невозможно.",
+      "retrieved_docs": [
+        "orders.csv",
+        "orders.csv",
+        "orders.csv",
+        "orders.csv",
+        "orders.csv"
+      ],
+      "cited_docs": [],
+      "sources": [],
+      "usage": {
+        "completion_tokens": 126,
+        "prompt_tokens": 2091,
+        "total_tokens": 2217,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 53,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2091
+      },
+      "latency_sec": 12.078,
+      "judge_correct": false,
+      "judge_reason": "The reference states a 24-month warranty, but the actual answer claims the information is missing.",
+      "expected_docs": [
+        "warranty.md"
+      ],
+      "ranks": {
+        "warranty.md": null
+      },
+      "retrieval_all": false,
+      "retrieval_any": false,
+      "best_rank": null,
+      "cited_all": false,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 11,
+      "type": "factual",
+      "question": "Какой срок гарантийного ремонта указан в регламенте?",
+      "doc_title": "warranty.md",
+      "evidence": "Гарантийный ремонт занимает до 45 дней с момента передачи товара в сервисный центр.",
+      "reference_answer": "До 45 дней с момента передачи в сервисный центр.",
+      "actual_answer": "Гарантийный ремонт занимает до 45 дней с момента передачи товара в сервисный центр [1].",
+      "retrieved_docs": [
+        "warranty.md",
+        "support_escalation.md",
+        "delivery.md",
+        "email_05.txt",
+        "returns.md"
+      ],
+      "cited_docs": [
+        "warranty.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 127,
+          "document": "warranty.md",
+          "chunk_index": "127:0",
+          "similarity": 0.7678
+        }
+      ],
+      "usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 1345,
+        "total_tokens": 1399,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 25,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 256,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1089
+      },
+      "latency_sec": 12.409,
+      "judge_correct": true,
+      "judge_reason": "The actual answer matches the reference: warranty repair up to 45 days from handover to the service center.",
+      "expected_docs": [
+        "warranty.md"
+      ],
+      "ranks": {
+        "warranty.md": 1
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 12,
+      "type": "factual",
+      "question": "Сколько стоит экспертиза, если выяснится, что поломка произошла по моей вине?",
+      "doc_title": "warranty.md",
+      "evidence": "Если эксперт установил, что дефект вызван действиями покупателя, стоимость экспертизы (1500 ₽) оплачивает покупатель.",
+      "reference_answer": "1500 ₽ оплачивает покупатель.",
+      "actual_answer": "Если эксперт установит, что дефект вызван действиями покупателя, стоимость экспертизы составит **1500 ₽** — её оплачивает покупатель [2]. При этом сама экспертиза в сервисном центре проводится бесплатно, если дефект не по вашей вине [1][2].",
+      "retrieved_docs": [
+        "email_03.txt",
+        "warranty.md",
+        "kb_01_where_is_my_order.md",
+        "kb_07_defective_item.md",
+        "returns.md"
+      ],
+      "cited_docs": [
+        "email_03.txt",
+        "warranty.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 107,
+          "document": "email_03.txt",
+          "chunk_index": "107:0",
+          "similarity": 0.3268
+        },
+        {
+          "ref": 2,
+          "document_id": 127,
+          "document": "warranty.md",
+          "chunk_index": "127:0",
+          "similarity": 0.4157
+        }
+      ],
+      "usage": {
+        "completion_tokens": 129,
+        "prompt_tokens": 1126,
+        "total_tokens": 1255,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 55,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1126
+      },
+      "latency_sec": 14.44,
+      "judge_correct": true,
+      "judge_reason": "The actual answer states the same key fact: 1500 ₽ paid by the buyer.",
+      "expected_docs": [
+        "warranty.md"
+      ],
+      "ranks": {
+        "warranty.md": 2
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 2,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 13,
+      "type": "factual",
+      "question": "Какой процент кешбэка получает участник золотого уровня?",
+      "doc_title": "loyalty.md",
+      "evidence": "| Золотой | от 100 000 ₽ | 5% |",
+      "reference_answer": "5% баллами.",
+      "actual_answer": "Участник золотого уровня получает кешбэк **5%** баллами [5].",
+      "retrieved_docs": [
+        "customers.csv",
+        "customers.csv",
+        "customers.csv",
+        "customers.csv",
+        "loyalty.md"
+      ],
+      "cited_docs": [
+        "loyalty.md"
+      ],
+      "sources": [
+        {
+          "ref": 5,
+          "document_id": 120,
+          "document": "loyalty.md",
+          "chunk_index": "120:0",
+          "similarity": 0.6329
+        }
+      ],
+      "usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 1951,
+        "total_tokens": 2004,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 29,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1951
+      },
+      "latency_sec": 14.276,
+      "judge_correct": true,
+      "judge_reason": "Both state the gold level cashback is 5% in points.",
+      "expected_docs": [
+        "loyalty.md"
+      ],
+      "ranks": {
+        "loyalty.md": 5
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 5,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 14,
+      "type": "factual",
+      "question": "Какую максимальную долю заказа разрешено оплатить баллами?",
+      "doc_title": "loyalty.md",
+      "evidence": "Баллами можно оплатить до 30% стоимости заказа.",
+      "reference_answer": "До 30% стоимости заказа.",
+      "actual_answer": "Баллами можно оплатить до **30%** стоимости заказа [1].",
+      "retrieved_docs": [
+        "loyalty.md",
+        "payment_and_promo.md",
+        "tickets.csv",
+        "kb_01_where_is_my_order.md",
+        "tickets.csv"
+      ],
+      "cited_docs": [
+        "loyalty.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 120,
+          "document": "loyalty.md",
+          "chunk_index": "120:0",
+          "similarity": 0.605
+        }
+      ],
+      "usage": {
+        "completion_tokens": 51,
+        "prompt_tokens": 1623,
+        "total_tokens": 1674,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 33,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 256,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1367
+      },
+      "latency_sec": 16.036,
+      "judge_correct": true,
+      "judge_reason": "Both state the maximum share payable with points is 30%.",
+      "expected_docs": [
+        "loyalty.md"
+      ],
+      "ranks": {
+        "loyalty.md": 1
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 15,
+      "type": "factual",
+      "question": "Сколько промокодов можно применить к одному заказу?",
+      "doc_title": "payment_and_promo.md",
+      "evidence": "Один промокод на заказ, промокоды между собой не суммируются.",
+      "reference_answer": "Только один.",
+      "actual_answer": "К одному заказу можно применить только один промокод — промокоды между собой не суммируются [1].",
+      "retrieved_docs": [
+        "payment_and_promo.md",
+        "delivery.md",
+        "kb_01_where_is_my_order.md",
+        "email_02.txt",
+        "email_04.txt"
+      ],
+      "cited_docs": [
+        "payment_and_promo.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 122,
+          "document": "payment_and_promo.md",
+          "chunk_index": "122:0",
+          "similarity": 0.377
+        }
+      ],
+      "usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 1134,
+        "total_tokens": 1190,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 28,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1134
+      },
+      "latency_sec": 16.472,
+      "judge_correct": true,
+      "judge_reason": "The actual answer states that only one promo code can be applied per order, matching the reference.",
+      "expected_docs": [
+        "payment_and_promo.md"
+      ],
+      "ranks": {
+        "payment_and_promo.md": 1
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 16,
+      "type": "factual",
+      "question": "Почему промокод SALE10 не сработал у Елены Смирновой?",
+      "doc_title": "email_04.txt",
+      "evidence": "в корзине есть кроссовки из раздела «Аутлет», на этот раздел промокоды не действуют.",
+      "reference_answer": "В корзине были кроссовки из «Аутлета», на который промокоды не распространяются.",
+      "actual_answer": "Промокод SALE10 не сработал, потому что в корзине Елены есть кроссовки из раздела «Аутлет», а на этот раздел промокоды не действуют [1][2]. Чтобы применить промокод, нужно убрать эти товары из корзины или оформить их отдельным заказом [1].",
+      "retrieved_docs": [
+        "email_04.txt",
+        "payment_and_promo.md",
+        "tickets.csv",
+        "tickets.csv",
+        "tickets.csv"
+      ],
+      "cited_docs": [
+        "email_04.txt",
+        "payment_and_promo.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 108,
+          "document": "email_04.txt",
+          "chunk_index": "108:0",
+          "similarity": 0.6885
+        },
+        {
+          "ref": 2,
+          "document_id": 122,
+          "document": "payment_and_promo.md",
+          "chunk_index": "122:0",
+          "similarity": 0.3011
+        }
+      ],
+      "usage": {
+        "completion_tokens": 198,
+        "prompt_tokens": 1804,
+        "total_tokens": 2002,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 116,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 128,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1676
+      },
+      "latency_sec": 18.123,
+      "judge_correct": true,
+      "judge_reason": "The actual answer states the same key fact: the cart contained sneakers from the Outlet section, where promo codes don't apply.",
+      "expected_docs": [
+        "email_04.txt"
+      ],
+      "ranks": {
+        "email_04.txt": 1
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 17,
+      "type": "factual",
+      "question": "Какую компенсацию оператор первой линии может выдать сам?",
+      "doc_title": "support_escalation.md",
+      "evidence": "Линия 1 (оператор): типовые вопросы, статус заказа, оформление возврата, компенсация до 500 ₽ в виде промокода.",
+      "reference_answer": "До 500 ₽ промокодом.",
+      "actual_answer": "Оператор первой линии может самостоятельно выдать компенсацию до 500 ₽ в виде промокода [1].",
+      "retrieved_docs": [
+        "support_escalation.md",
+        "tickets.csv",
+        "tickets.csv",
+        "tickets.csv",
+        "tickets.csv"
+      ],
+      "cited_docs": [
+        "support_escalation.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 125,
+          "document": "support_escalation.md",
+          "chunk_index": "125:0",
+          "similarity": 0.3942
+        }
+      ],
+      "usage": {
+        "completion_tokens": 83,
+        "prompt_tokens": 2115,
+        "total_tokens": 2198,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 56,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2115
+      },
+      "latency_sec": 18.114,
+      "judge_correct": true,
+      "judge_reason": "The actual answer states the same key fact: up to 500 ₽ as a promo code.",
+      "expected_docs": [
+        "support_escalation.md"
+      ],
+      "ranks": {
+        "support_escalation.md": 1
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 18,
+      "type": "factual",
+      "question": "Куда передают обращение, если клиент угрожает обратиться в Роспотребнадзор?",
+      "doc_title": "support_escalation.md",
+      "evidence": "Линия 3 (менеджер качества): компенсация свыше 3000 ₽, официальные претензии, угрозы судом или обращением в Роспотребнадзор, повторная жалоба по одному вопросу.",
+      "reference_answer": "На линию 3, менеджеру качества.",
+      "actual_answer": "Обращение передают на **линию 3 — менеджеру качества**, так как угроза обращением в Роспотребнадзор относится к компетенции этого уровня эскалации [1]. В примере из письма также указано, что обращение передано менеджеру качества (линия 3) [2].",
+      "retrieved_docs": [
+        "support_escalation.md",
+        "email_05.txt",
+        "delivery.md",
+        "kb_01_where_is_my_order.md",
+        "kb_02_change_address.md"
+      ],
+      "cited_docs": [
+        "support_escalation.md",
+        "email_05.txt"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 125,
+          "document": "support_escalation.md",
+          "chunk_index": "125:0",
+          "similarity": 0.4617
+        },
+        {
+          "ref": 2,
+          "document_id": 109,
+          "document": "email_05.txt",
+          "chunk_index": "109:0",
+          "similarity": 0.4222
+        }
+      ],
+      "usage": {
+        "completion_tokens": 184,
+        "prompt_tokens": 1173,
+        "total_tokens": 1357,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 105,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1173
+      },
+      "latency_sec": 20.714,
+      "judge_correct": true,
+      "judge_reason": "The actual answer states the same key fact: transferred to line 3, quality manager.",
+      "expected_docs": [
+        "support_escalation.md"
+      ],
+      "ranks": {
+        "support_escalation.md": 1
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 19,
+      "type": "factual",
+      "question": "От какой суммы доступна рассрочка?",
+      "doc_title": "kb_08_installment.md",
+      "evidence": "Рассрочка доступна для заказов от 5000 ₽ на срок до 12 месяцев.",
+      "reference_answer": "От 5000 ₽.",
+      "actual_answer": "Рассрочка доступна для заказов от 5000 ₽ [1][2].",
+      "retrieved_docs": [
+        "kb_08_installment.md",
+        "payment_and_promo.md",
+        "loyalty.md",
+        "delivery.md",
+        "delivery.md"
+      ],
+      "cited_docs": [
+        "kb_08_installment.md",
+        "payment_and_promo.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 119,
+          "document": "kb_08_installment.md",
+          "chunk_index": "119:0",
+          "similarity": 0.4855
+        },
+        {
+          "ref": 2,
+          "document_id": 122,
+          "document": "payment_and_promo.md",
+          "chunk_index": "122:0",
+          "similarity": 0.4067
+        }
+      ],
+      "usage": {
+        "completion_tokens": 84,
+        "prompt_tokens": 1139,
+        "total_tokens": 1223,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 63,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1139
+      },
+      "latency_sec": 20.145,
+      "judge_correct": true,
+      "judge_reason": "Actual answer states the same threshold of 5000 ₽ as the reference.",
+      "expected_docs": [
+        "kb_08_installment.md"
+      ],
+      "ranks": {
+        "kb_08_installment.md": 1
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 20,
+      "type": "factual",
+      "question": "Что известно о заказе №48000: что покупали, на какую сумму, каким способом доставляли и каков его статус?",
+      "doc_title": "orders.csv",
+      "evidence": "48000,158,Одежда,83800,Пункт выдачи,Доставлен,2026-09-17",
+      "reference_answer": "Это заказ категории «Одежда» на 83 800 ₽; доставка в пункт выдачи, статус — «Доставлен».",
+      "actual_answer": "В предоставленном контексте нет информации о конкретном заказе №48000 — ни о составе покупки, ни о сумме, ни о способе доставки, ни о его текущем статусе. В документах описаны только общие правила доставки, оплаты, возврата и лояльности, а также указано, что статус заказа виден в личном кабинете в разделе «Мои заказы» [2].",
+      "retrieved_docs": [
+        "delivery.md",
+        "kb_01_where_is_my_order.md",
+        "payment_and_promo.md",
+        "returns.md",
+        "loyalty.md"
+      ],
+      "cited_docs": [
+        "kb_01_where_is_my_order.md"
+      ],
+      "sources": [
+        {
+          "ref": 2,
+          "document_id": 112,
+          "document": "kb_01_where_is_my_order.md",
+          "chunk_index": "112:0",
+          "similarity": 0.401
+        }
+      ],
+      "usage": {
+        "completion_tokens": 136,
+        "prompt_tokens": 1376,
+        "total_tokens": 1512,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 31,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1376
+      },
+      "latency_sec": 22.053,
+      "judge_correct": false,
+      "judge_reason": "The reference gives a definite answer (clothing, 83,800 ₽, pickup point, delivered), but the actual answer says the information is missing.",
+      "expected_docs": [
+        "orders.csv"
+      ],
+      "ranks": {
+        "orders.csv": null
+      },
+      "retrieval_all": false,
+      "retrieval_any": false,
+      "best_rank": null,
+      "cited_all": false,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 21,
+      "type": "semantic",
+      "question": "Заказ уже едет ко мне, а я понял, что указал неправильный адрес. Поддержка ещё сможет его поменять?",
+      "doc_title": "kb_02_change_address.md",
+      "evidence": "Если заказ уже передан в доставку, адрес изменить невозможно.",
+      "reference_answer": "Нет. После передачи заказа в доставку адрес уже нельзя изменить.",
+      "actual_answer": "Если заказ уже получил статус **«Передан в доставку»**, изменить адрес нельзя — поддержка уже не сможет этого сделать [3]. Если статус ещё не «Передан в доставку», адрес можно изменить через чат поддержки; самостоятельно в личном кабинете это сделать нельзя [3][1]. Статус заказа можно проверить в разделе «Мои заказы» [2].",
+      "retrieved_docs": [
+        "delivery.md",
+        "kb_01_where_is_my_order.md",
+        "kb_02_change_address.md",
+        "returns.md",
+        "email_02.txt"
+      ],
+      "cited_docs": [
+        "delivery.md",
+        "kb_01_where_is_my_order.md",
+        "kb_02_change_address.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 103,
+          "document": "delivery.md",
+          "chunk_index": "103:0",
+          "similarity": 0.2524
+        },
+        {
+          "ref": 2,
+          "document_id": 112,
+          "document": "kb_01_where_is_my_order.md",
+          "chunk_index": "112:0",
+          "similarity": 0.5555
+        },
+        {
+          "ref": 3,
+          "document_id": 113,
+          "document": "kb_02_change_address.md",
+          "chunk_index": "113:0",
+          "similarity": 0.5933
+        }
+      ],
+      "usage": {
+        "completion_tokens": 394,
+        "prompt_tokens": 1164,
+        "total_tokens": 1558,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 297,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1164
+      },
+      "latency_sec": 24.845,
+      "judge_correct": true,
+      "judge_reason": "The answer confirms that once the order is handed to delivery, the address cannot be changed, matching the reference.",
+      "expected_docs": [
+        "kb_02_change_address.md"
+      ],
+      "ranks": {
+        "kb_02_change_address.md": 3
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 3,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 22,
+      "type": "semantic",
+      "question": "Я не могу найти, где посмотреть, что сейчас происходит с моим заказом. Куда зайти?",
+      "doc_title": "kb_01_where_is_my_order.md",
+      "evidence": "Статус заказа виден в личном кабинете в разделе «Мои заказы».",
+      "reference_answer": "В личном кабинете открыть раздел «Мои заказы».",
+      "actual_answer": "Посмотреть статус заказа можно в личном кабинете, в разделе «Мои заказы» [1]. Там отображаются статусы: «Принят», «Собирается», «Передан в доставку», «В пункте выдачи», «Доставлен» [1].\n\nЕсли заказ не передан в доставку более 2 рабочих дней после оплаты, напишите в чат поддержки, указав номер заказа [1].",
+      "retrieved_docs": [
+        "kb_01_where_is_my_order.md",
+        "delivery.md",
+        "returns.md",
+        "payment_and_promo.md",
+        "email_01.txt"
+      ],
+      "cited_docs": [
+        "kb_01_where_is_my_order.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 112,
+          "document": "kb_01_where_is_my_order.md",
+          "chunk_index": "112:0",
+          "similarity": 0.6384
+        }
+      ],
+      "usage": {
+        "completion_tokens": 165,
+        "prompt_tokens": 1319,
+        "total_tokens": 1484,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 58,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 128,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1191
+      },
+      "latency_sec": 24.461,
+      "judge_correct": true,
+      "judge_reason": "The actual answer states the status can be viewed in the personal account under the 'Мои заказы' section, matching the reference.",
+      "expected_docs": [
+        "kb_01_where_is_my_order.md"
+      ],
+      "ranks": {
+        "kb_01_where_is_my_order.md": 1
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 23,
+      "type": "semantic",
+      "question": "Посылка уже приехала в пункт выдачи, но я в отъезде. Что можно сделать, чтобы её не отправили обратно?",
+      "doc_title": "kb_05_pickup_point.md",
+      "evidence": "Если не успеваете, напишите в поддержку: срок хранения можно продлить один раз на 3 дня.",
+      "reference_answer": "Написать в поддержку и попросить однократное продление хранения на 3 дня.",
+      "actual_answer": "В предоставленных данных есть только записи о заказах (номер, категория, сумма, способ доставки, статус, дата), но нет информации о правилах хранения посылок в пункте выдачи или о том, какие действия можно предпринять, чтобы заказ не вернули отправителю. Поэтому ответить на ваш вопрос по этому контексту я не могу.",
+      "retrieved_docs": [
+        "orders.csv",
+        "orders.csv",
+        "orders.csv",
+        "orders.csv",
+        "orders.csv"
+      ],
+      "cited_docs": [],
+      "sources": [],
+      "usage": {
+        "completion_tokens": 211,
+        "prompt_tokens": 2140,
+        "total_tokens": 2351,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 126,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2140
+      },
+      "latency_sec": 26.915,
+      "judge_correct": false,
+      "judge_reason": "The reference gives a definite answer (request a one-time 3-day storage extension from support), but the actual answer says the information is missing.",
+      "expected_docs": [
+        "kb_05_pickup_point.md"
+      ],
+      "ranks": {
+        "kb_05_pickup_point.md": null
+      },
+      "retrieval_all": false,
+      "retrieval_any": false,
+      "best_rank": null,
+      "cited_all": false,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 24,
+      "type": "semantic",
+      "question": "Я оплатил заказ баллами, а потом оформил возврат. Баллы пропадут?",
+      "doc_title": "returns.md",
+      "evidence": "Бонусные баллы, списанные при оплате, возвращаются на счёт в полном объёме.",
+      "reference_answer": "Нет, списанные баллы вернутся на счёт полностью.",
+      "actual_answer": "Прямого ответа на этот вопрос в документах нет: ни в программе лояльности [1], ни в регламенте возврата [5] не описано, что происходит с баллами, которыми уже оплатили заказ, при его возврате.\n\nЧто известно из контекста:\n\n- Баллы начисляются через 14 дней после получения заказа, то есть после окончания срока возврата, и действуют 12 месяцев [1]. Значит, за возвращённый заказ баллы не начислятся, а возвращённые заказы вычитаются из суммы покупок при пересчёте уровня [1].\n- Деньги возвращаются на тот способ оплаты, который использовался при покупке, в течение 7 рабочих дней после получения товара на склад [5]. Про возврат именно баллов на счёт лояльности там ничего не сказано.\n\nУточнить судьбу списанных баллов стоит в поддержке — в предоставленных документах этот сценарий не урегулирован.",
+      "retrieved_docs": [
+        "loyalty.md",
+        "payment_and_promo.md",
+        "tickets.csv",
+        "tickets.csv",
+        "returns.md"
+      ],
+      "cited_docs": [
+        "loyalty.md",
+        "returns.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 120,
+          "document": "loyalty.md",
+          "chunk_index": "120:0",
+          "similarity": 0.4981
+        },
+        {
+          "ref": 5,
+          "document_id": 123,
+          "document": "returns.md",
+          "chunk_index": "123:0",
+          "similarity": 0.461
+        }
+      ],
+      "usage": {
+        "completion_tokens": 509,
+        "prompt_tokens": 1782,
+        "total_tokens": 2291,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 273,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1782
+      },
+      "latency_sec": 30.259,
+      "judge_correct": false,
+      "judge_reason": "The reference states points are fully refunded, but the actual answer says this is not covered in the documents and advises contacting support.",
+      "expected_docs": [
+        "returns.md"
+      ],
+      "ranks": {
+        "returns.md": 5
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 5,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 25,
+      "type": "semantic",
+      "question": "Я хочу получить баллы за покупку сразу после доставки. Почему они пока не отображаются?",
+      "doc_title": "loyalty.md",
+      "evidence": "Баллы начисляются через 14 дней после получения заказа (после окончания срока возврата) и действуют 12 месяцев.",
+      "reference_answer": "Баллы начисляются через 14 дней после получения, после окончания срока возврата.",
+      "actual_answer": "Баллы не отображаются сразу после доставки, потому что по правилам программы лояльности они начисляются только через 14 дней после получения заказа — после окончания срока возврата [4]. То есть сразу после доставки баллов ещё не будет, их нужно ждать указанный период.\n\nТакже стоит учитывать, что баллы не начисляются на товары из раздела «Аутлет» и на подарочные карты [4].",
+      "retrieved_docs": [
+        "tickets.csv",
+        "tickets.csv",
+        "delivery.md",
+        "loyalty.md",
+        "tickets.csv"
+      ],
+      "cited_docs": [
+        "loyalty.md"
+      ],
+      "sources": [
+        {
+          "ref": 4,
+          "document_id": 120,
+          "document": "loyalty.md",
+          "chunk_index": "120:0",
+          "similarity": 0.5083
+        }
+      ],
+      "usage": {
+        "completion_tokens": 233,
+        "prompt_tokens": 1940,
+        "total_tokens": 2173,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 129,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1940
+      },
+      "latency_sec": 29.562,
+      "judge_correct": true,
+      "judge_reason": "Actual answer states the same key fact: points are credited 14 days after receipt, after the return period.",
+      "expected_docs": [
+        "loyalty.md"
+      ],
+      "ranks": {
+        "loyalty.md": 4
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 4,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 26,
+      "type": "semantic",
+      "question": "Можно ли одновременно списать баллы и применить скидочный код?",
+      "doc_title": "loyalty.md",
+      "evidence": "Баллы можно использовать вместе с промокодом.",
+      "reference_answer": "Да, баллы можно использовать вместе с промокодом.",
+      "actual_answer": "Да, баллы можно использовать вместе с промокодом [1].",
+      "retrieved_docs": [
+        "loyalty.md",
+        "tickets.csv",
+        "tickets.csv",
+        "tickets.csv",
+        "tickets.csv"
+      ],
+      "cited_docs": [
+        "loyalty.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 120,
+          "document": "loyalty.md",
+          "chunk_index": "120:0",
+          "similarity": 0.3536
+        }
+      ],
+      "usage": {
+        "completion_tokens": 94,
+        "prompt_tokens": 2068,
+        "total_tokens": 2162,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 78,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2068
+      },
+      "latency_sec": 31.628,
+      "judge_correct": true,
+      "judge_reason": "The actual answer states the same key fact as the reference: points can be used together with a promo code.",
+      "expected_docs": [
+        "loyalty.md"
+      ],
+      "ranks": {
+        "loyalty.md": 1
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 27,
+      "type": "semantic",
+      "question": "Клиенту доставили товар с дефектом. Что ему лучше подготовить перед обращением в поддержку?",
+      "doc_title": "kb_07_defective_item.md",
+      "evidence": "Сфотографируйте или снимите на видео дефект и упаковку. Напишите в чат с номером заказа.",
+      "reference_answer": "Фото или видео дефекта и упаковки, а также номер заказа для обращения в чат.",
+      "actual_answer": "Перед обращением в поддержку клиенту лучше подготовить:\n\n- фото или видео дефекта и упаковки [5];\n- номер заказа, чтобы указать его в чате с поддержкой [5].\n\nЕсли это электроника и с момента покупки прошло не более 15 дней, при существенном недостатке возможна замена без экспертизы [5][3].",
+      "retrieved_docs": [
+        "returns.md",
+        "support_escalation.md",
+        "warranty.md",
+        "email_03.txt",
+        "kb_07_defective_item.md"
+      ],
+      "cited_docs": [
+        "warranty.md",
+        "kb_07_defective_item.md"
+      ],
+      "sources": [
+        {
+          "ref": 3,
+          "document_id": 127,
+          "document": "warranty.md",
+          "chunk_index": "127:0",
+          "similarity": 0.4497
+        },
+        {
+          "ref": 5,
+          "document_id": 118,
+          "document": "kb_07_defective_item.md",
+          "chunk_index": "118:0",
+          "similarity": 0.4098
+        }
+      ],
+      "usage": {
+        "completion_tokens": 274,
+        "prompt_tokens": 1298,
+        "total_tokens": 1572,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 184,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 256,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1042
+      },
+      "latency_sec": 33.396,
+      "judge_correct": true,
+      "judge_reason": "Actual answer states the same key facts: photos/videos of defect and packaging, and order number for support chat.",
+      "expected_docs": [
+        "kb_07_defective_item.md"
+      ],
+      "ranks": {
+        "kb_07_defective_item.md": 5
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 5,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 28,
+      "type": "semantic",
+      "question": "Я пропустил звонок курьера. Он попробует привезти заказ повторно или мне придётся платить за новую доставку?",
+      "doc_title": "delivery.md",
+      "evidence": "Если клиент не отвечает, курьер ждёт 10 минут, затем доставка переносится, повторная попытка бесплатна один раз.",
+      "reference_answer": "Доставка переносится; одна повторная попытка бесплатна.",
+      "actual_answer": "Курьер подождёт 10 минут, если вы не отвечаете, затем доставка переносится — повторная попытка бесплатна один раз [1]. То есть платить за новую доставку в этом случае не придётся (первый повтор бесплатный) [1].",
+      "retrieved_docs": [
+        "delivery.md",
+        "orders.csv",
+        "orders.csv",
+        "orders.csv",
+        "orders.csv"
+      ],
+      "cited_docs": [
+        "delivery.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 103,
+          "document": "delivery.md",
+          "chunk_index": "103:0",
+          "similarity": 0.4558
+        }
+      ],
+      "usage": {
+        "completion_tokens": 135,
+        "prompt_tokens": 2042,
+        "total_tokens": 2177,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 67,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2042
+      },
+      "latency_sec": 33.62,
+      "judge_correct": true,
+      "judge_reason": "The actual answer states that redelivery is free for the first repeat attempt, matching the reference.",
+      "expected_docs": [
+        "delivery.md"
+      ],
+      "ranks": {
+        "delivery.md": 1
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 29,
+      "type": "multi_hop",
+      "question": "Телевизор сломался через 20 дней после покупки. Могу ли я потребовать замену сразу, без экспертизы?",
+      "doc_title": [
+        "warranty.md",
+        "email_03.txt"
+      ],
+      "evidence": [
+        {
+          "doc_title": "warranty.md",
+          "quote": "В течение первых 15 дней после покупки при обнаружении существенного недостатка покупатель может требовать замену на такой же товар без экспертизы."
+        },
+        {
+          "doc_title": "email_03.txt",
+          "quote": "Так как прошло больше 15 дней, замена без экспертизы недоступна."
+        }
+      ],
+      "reference_answer": "Нет. Возможность требовать замену без экспертизы действует в первые 15 дней; через 20 дней этот срок уже прошёл.",
+      "actual_answer": "Нет. Замена без экспертизы возможна только в течение первых 15 дней после покупки при существенном недостатке [1]. Так как прошло 20 дней, замена без экспертизы недоступна [1][2]. Потребовать возврат денег можно после экспертизы, если дефект подтвердится [2].",
+      "retrieved_docs": [
+        "warranty.md",
+        "email_03.txt",
+        "delivery.md",
+        "email_01.txt",
+        "email_05.txt"
+      ],
+      "cited_docs": [
+        "warranty.md",
+        "email_03.txt"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 127,
+          "document": "warranty.md",
+          "chunk_index": "127:0",
+          "similarity": 0.46
+        },
+        {
+          "ref": 2,
+          "document_id": 107,
+          "document": "email_03.txt",
+          "chunk_index": "107:0",
+          "similarity": 0.5051
+        }
+      ],
+      "usage": {
+        "completion_tokens": 268,
+        "prompt_tokens": 1288,
+        "total_tokens": 1556,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 190,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1288
+      },
+      "latency_sec": 36.929,
+      "judge_correct": true,
+      "judge_reason": "The actual answer agrees that replacement without examination is not possible after 20 days, since the 15-day window has passed.",
+      "expected_docs": [
+        "warranty.md",
+        "email_03.txt"
+      ],
+      "ranks": {
+        "warranty.md": 1,
+        "email_03.txt": 2
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 30,
+      "type": "multi_hop",
+      "question": "Я вернул заказ, за который уже начислили кешбэк. Что будет с кешбэком и с баллами, которые я потратил на покупку?",
+      "doc_title": [
+        "returns.md",
+        "kb_06_loyalty_points.md"
+      ],
+      "evidence": [
+        {
+          "doc_title": "returns.md",
+          "quote": "Бонусные баллы, списанные при оплате, возвращаются на счёт в полном объёме. Начисленный за заказ кешбэк аннулируется."
+        },
+        {
+          "doc_title": "kb_06_loyalty_points.md",
+          "quote": "Если вы вернули товар, кешбэк за него аннулируется."
+        }
+      ],
+      "reference_answer": "Потраченные при оплате баллы возвращаются полностью, а начисленный за заказ кешбэк аннулируется.",
+      "actual_answer": "За возвращённый заказ уже начисленный кешбэк аннулируется [3]. Также возвращённые заказы вычитаются из суммы покупок за 12 месяцев при расчёте уровня [1].\n\nА вот что произойдёт с баллами, которые вы потратили на эту покупку, в предоставленном контексте не указано — такой информации нет.",
+      "retrieved_docs": [
+        "loyalty.md",
+        "email_06.txt",
+        "kb_06_loyalty_points.md",
+        "delivery.md",
+        "kb_01_where_is_my_order.md"
+      ],
+      "cited_docs": [
+        "loyalty.md",
+        "kb_06_loyalty_points.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 120,
+          "document": "loyalty.md",
+          "chunk_index": "120:0",
+          "similarity": 0.4698
+        },
+        {
+          "ref": 3,
+          "document_id": 117,
+          "document": "kb_06_loyalty_points.md",
+          "chunk_index": "117:0",
+          "similarity": 0.6297
+        }
+      ],
+      "usage": {
+        "completion_tokens": 365,
+        "prompt_tokens": 1045,
+        "total_tokens": 1410,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 274,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1045
+      },
+      "latency_sec": 36.693,
+      "judge_correct": false,
+      "judge_reason": "The actual answer omits the fact that spent points are fully returned and instead says this information is missing.",
+      "expected_docs": [
+        "returns.md",
+        "kb_06_loyalty_points.md"
+      ],
+      "ranks": {
+        "returns.md": null,
+        "kb_06_loyalty_points.md": 3
+      },
+      "retrieval_all": false,
+      "retrieval_any": true,
+      "best_rank": 3,
+      "cited_all": false,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 31,
+      "type": "multi_hop",
+      "question": "У меня крупногабаритный заказ на 28 000 ₽. Сколько будет стоить доставка и можно ли получить её бесплатно?",
+      "doc_title": [
+        "delivery.md",
+        "delivery.md"
+      ],
+      "evidence": [
+        {
+          "doc_title": "delivery.md",
+          "quote": "от 25 кг или от 150 см по сумме сторон"
+        },
+        {
+          "doc_title": "delivery.md",
+          "quote": "Доставка 990 ₽, бесплатно от 30000 ₽."
+        }
+      ],
+      "reference_answer": "Если товар подходит под критерий крупногабаритного, доставка стоит 990 ₽; бесплатно она предоставляется от 30 000 ₽, поэтому при 28 000 ₽ будет платной.",
+      "actual_answer": "По регламенту доставки для заказа на 28 000 ₽ доставка будет бесплатной:\n\n- **Курьерская доставка** — стоит 299 ₽, но бесплатна при сумме заказа от 5000 ₽ [1]. Ваш заказ эту сумму превышает, значит курьерская доставка бесплатна.\n- **Пункт выдачи** — бесплатно при заказе от 2000 ₽, иначе 99 ₽ [1]. Ваш заказ также подходит под бесплатную доставку.\n\nОтдельных условий именно для крупногабаритных заказов в предоставленном контексте нет, поэтому опираться можно только на общие правила [1].",
+      "retrieved_docs": [
+        "delivery.md",
+        "kb_01_where_is_my_order.md",
+        "email_01.txt",
+        "email_02.txt",
+        "kb_02_change_address.md"
+      ],
+      "cited_docs": [
+        "delivery.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 103,
+          "document": "delivery.md",
+          "chunk_index": "103:0",
+          "similarity": 0.5951
+        }
+      ],
+      "usage": {
+        "completion_tokens": 258,
+        "prompt_tokens": 1062,
+        "total_tokens": 1320,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 91,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1062
+      },
+      "latency_sec": 39.093,
+      "judge_correct": false,
+      "judge_reason": "Actual answer says delivery is free and ignores the bulky-item rule of 990 ₽ / free from 30 000 ₽, contradicting the reference.",
+      "expected_docs": [
+        "delivery.md",
+        "delivery.md"
+      ],
+      "ranks": {
+        "delivery.md": 1
+      },
+      "retrieval_all": false,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 32,
+      "type": "multi_hop",
+      "question": "Клиенту не пришёл заказ, и он хочет понять, когда обращаться в поддержку и сколько ждать ответа в чате. Что говорят правила?",
+      "doc_title": [
+        "kb_01_where_is_my_order.md",
+        "support_escalation.md"
+      ],
+      "evidence": [
+        {
+          "doc_title": "kb_01_where_is_my_order.md",
+          "quote": "Если заказ не передан в доставку более 2 рабочих дней после оплаты, напишите в чат поддержки с номером заказа."
+        },
+        {
+          "doc_title": "support_escalation.md",
+          "quote": "Чат: первый ответ за 5 минут в рабочее время (08:00–23:00)."
+        }
+      ],
+      "reference_answer": "Если заказ не передан в доставку более 2 рабочих дней после оплаты, нужно написать в чат с номером заказа. Первый ответ в чате ожидается за 5 минут в рабочее время.",
+      "actual_answer": "- Сначала проверьте статус в личном кабинете в разделе «Мои заказы»: статусы — «Принят», «Собирается», «Передан в доставку», «В пункте выдачи», «Доставлен» [3].\n- В поддержку через чат стоит писать, если заказ не передан в доставку более 2 рабочих дней после оплаты; нужно указать номер заказа [3].\n- В чате первый ответ — за 5 минут в рабочее время с 08:00 до 23:00 [2].",
+      "retrieved_docs": [
+        "delivery.md",
+        "support_escalation.md",
+        "kb_01_where_is_my_order.md",
+        "email_02.txt",
+        "returns.md"
+      ],
+      "cited_docs": [
+        "support_escalation.md",
+        "kb_01_where_is_my_order.md"
+      ],
+      "sources": [
+        {
+          "ref": 2,
+          "document_id": 125,
+          "document": "support_escalation.md",
+          "chunk_index": "125:0",
+          "similarity": 0.6501
+        },
+        {
+          "ref": 3,
+          "document_id": 112,
+          "document": "kb_01_where_is_my_order.md",
+          "chunk_index": "112:0",
+          "similarity": 0.6812
+        }
+      ],
+      "usage": {
+        "completion_tokens": 730,
+        "prompt_tokens": 1373,
+        "total_tokens": 2103,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 598,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1373
+      },
+      "latency_sec": 42.904,
+      "judge_correct": true,
+      "judge_reason": "The actual answer includes the same key facts: contact support via chat if not shipped within 2 business days after payment, provide order number, and first chat response within 5 minutes during business hours.",
+      "expected_docs": [
+        "kb_01_where_is_my_order.md",
+        "support_escalation.md"
+      ],
+      "ranks": {
+        "kb_01_where_is_my_order.md": 3,
+        "support_escalation.md": 2
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 2,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 33,
+      "type": "multi_hop",
+      "question": "Клиенту нужно вернуть товар надлежащего качества. Сколько у него времени на возврат и сколько обычно занимает возврат денег после поступления товара на склад?",
+      "doc_title": [
+        "returns.md",
+        "kb_03_refund_timing.md"
+      ],
+      "evidence": [
+        {
+          "doc_title": "returns.md",
+          "quote": "Покупатель может вернуть товар надлежащего качества в течение 14 дней с момента получения."
+        },
+        {
+          "doc_title": "kb_03_refund_timing.md",
+          "quote": "Деньги возвращаются в течение 7 рабочих дней после того, как товар поступил на склад."
+        }
+      ],
+      "reference_answer": "На возврат есть 14 дней с момента получения; деньги возвращают в течение 7 рабочих дней после поступления товара на склад.",
+      "actual_answer": "По действующему регламенту товар надлежащего качества можно вернуть **в течение 14 дней с момента получения** [1].\n\nДеньги возвращаются **в течение 7 рабочих дней после поступления товара на склад** [1][4]. Если оплата была картой, банк может обрабатывать возврат ещё до 5 рабочих дней; при оплате через СБП срок обычно короче. Если прошло больше 12 рабочих дней, нужно обратиться в поддержку [4].",
+      "retrieved_docs": [
+        "returns.md",
+        "email_01.txt",
+        "email_05.txt",
+        "kb_03_refund_timing.md",
+        "email_00_internal_2024_OUTDATED.txt"
+      ],
+      "cited_docs": [
+        "returns.md",
+        "kb_03_refund_timing.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 123,
+          "document": "returns.md",
+          "chunk_index": "123:0",
+          "similarity": 0.7502
+        },
+        {
+          "ref": 4,
+          "document_id": 114,
+          "document": "kb_03_refund_timing.md",
+          "chunk_index": "114:0",
+          "similarity": 0.675
+        }
+      ],
+      "usage": {
+        "completion_tokens": 733,
+        "prompt_tokens": 1091,
+        "total_tokens": 1824,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 620,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 256,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 835
+      },
+      "latency_sec": 44.082,
+      "judge_correct": true,
+      "judge_reason": "Actual answer states the same key facts: 14 days for return and 7 business days for refund after goods arrive at warehouse.",
+      "expected_docs": [
+        "returns.md",
+        "kb_03_refund_timing.md"
+      ],
+      "ranks": {
+        "returns.md": 1,
+        "kb_03_refund_timing.md": 4
+      },
+      "retrieval_all": true,
+      "retrieval_any": true,
+      "best_rank": 1,
+      "cited_all": true,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 34,
+      "type": "unanswerable",
+      "question": "Есть ли у ДомСтор пункт выдачи именно в Казани на улице Баумана?",
+      "doc_title": null,
+      "evidence": "",
+      "reference_answer": "В документах нет адресов конкретных пунктов выдачи, поэтому подтвердить наличие точки на этой улице нельзя.",
+      "actual_answer": "В предоставленных фрагментах документа (orders.csv) нет информации о компании ДомСтор, а также о наличии пункта выдачи в Казани на улице Баумана — сами данные содержат только записи о заказах (номер, категория, сумма, способ доставки, статус, дата). Ответить на этот вопрос по контексту невозможно.",
+      "retrieved_docs": [
+        "orders.csv",
+        "orders.csv",
+        "orders.csv",
+        "orders.csv",
+        "orders.csv"
+      ],
+      "cited_docs": [],
+      "sources": [],
+      "usage": {
+        "completion_tokens": 144,
+        "prompt_tokens": 2129,
+        "total_tokens": 2273,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 61,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2129
+      },
+      "latency_sec": 45.031,
+      "judge_correct": true,
+      "judge_reason": "Both state the information is not in the documents and cannot be confirmed, without inventing an address.",
+      "expected_docs": [],
+      "ranks": null,
+      "retrieval_all": null,
+      "retrieval_any": null,
+      "best_rank": null,
+      "cited_all": null,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 35,
+      "type": "unanswerable",
+      "question": "Можно ли оплатить заказ криптовалютой?",
+      "doc_title": null,
+      "evidence": "",
+      "reference_answer": "В документах такой способ оплаты не указан.",
+      "actual_answer": "В предоставленном контексте нет информации об оплате криптовалютой.",
+      "retrieved_docs": [
+        "payment_and_promo.md",
+        "kb_01_where_is_my_order.md",
+        "tickets.csv",
+        "delivery.md",
+        "returns.md"
+      ],
+      "cited_docs": [],
+      "sources": [],
+      "usage": {
+        "completion_tokens": 553,
+        "prompt_tokens": 1533,
+        "total_tokens": 2086,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 532,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 256,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1277
+      },
+      "latency_sec": 49.193,
+      "judge_correct": true,
+      "judge_reason": "Both state that cryptocurrency payment information is not provided in the documents.",
+      "expected_docs": [],
+      "ranks": null,
+      "retrieval_all": null,
+      "retrieval_any": null,
+      "best_rank": null,
+      "cited_all": null,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 36,
+      "type": "unanswerable",
+      "question": "Какой точный номер телефона у курьера, который повезёт мой заказ?",
+      "doc_title": null,
+      "evidence": "",
+      "reference_answer": "Персональные контакты курьера в документах не указаны.",
+      "actual_answer": "В предоставленных документах нет информации о номере телефона курьера — контекст содержит только данные о заказах (курьер/пункт выдачи, категория, сумма, статус, дата) [1][2][3][4][5]. Поэтому указать точный номер телефона невозможно.",
+      "retrieved_docs": [
+        "orders.csv",
+        "orders.csv",
+        "orders.csv",
+        "orders.csv",
+        "orders.csv"
+      ],
+      "cited_docs": [
+        "orders.csv",
+        "orders.csv",
+        "orders.csv",
+        "orders.csv",
+        "orders.csv"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 121,
+          "document": "orders.csv",
+          "chunk_index": "121:8",
+          "similarity": 0.4086
+        },
+        {
+          "ref": 2,
+          "document_id": 121,
+          "document": "orders.csv",
+          "chunk_index": "121:3",
+          "similarity": 0.3331
+        },
+        {
+          "ref": 3,
+          "document_id": 121,
+          "document": "orders.csv",
+          "chunk_index": "121:24",
+          "similarity": 0.5342
+        },
+        {
+          "ref": 4,
+          "document_id": 121,
+          "document": "orders.csv",
+          "chunk_index": "121:35",
+          "similarity": 0.4164
+        },
+        {
+          "ref": 5,
+          "document_id": 121,
+          "document": "orders.csv",
+          "chunk_index": "121:7",
+          "similarity": 0.4371
+        }
+      ],
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 2123,
+        "total_tokens": 2230,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 33,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2123
+      },
+      "latency_sec": 47.66,
+      "judge_correct": true,
+      "judge_reason": "The actual answer correctly states that the courier's phone number is not in the documents.",
+      "expected_docs": [],
+      "ranks": null,
+      "retrieval_all": null,
+      "retrieval_any": null,
+      "best_rank": null,
+      "cited_all": null,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 37,
+      "type": "unanswerable",
+      "question": "Сколько дней занимает доставка из Казани в конкретный посёлок под Омском?",
+      "doc_title": null,
+      "evidence": "",
+      "reference_answer": "Для конкретного посёлка срок доставки не указан; есть только общий срок для остальных городов — 2–5 рабочих дней.",
+      "actual_answer": "В предоставленном контексте нет информации о сроках доставки в конкретный посёлок под Омском — такие данные отсутствуют.\n\nРегламент доставки [1] содержит только общие сроки: Москва и Санкт-Петербург — на следующий день при заказе до 20:00, остальные города — 2–5 рабочих дней [1]. Однако применить эту норму к конкретному посёлку нельзя, поскольку он не упомянут, а сведений о доставке из Казани в документе нет.",
+      "retrieved_docs": [
+        "delivery.md",
+        "customers.csv",
+        "customers.csv",
+        "tickets.csv",
+        "warranty.md"
+      ],
+      "cited_docs": [
+        "delivery.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 103,
+          "document": "delivery.md",
+          "chunk_index": "103:0",
+          "similarity": 0.7199
+        }
+      ],
+      "usage": {
+        "completion_tokens": 254,
+        "prompt_tokens": 1913,
+        "total_tokens": 2167,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 126,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 256,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1657
+      },
+      "latency_sec": 50.841,
+      "judge_correct": true,
+      "judge_reason": "The actual answer states that delivery time for the specific settlement is not in the documents, matching the reference's statement that only a general 2–5 working days term exists for other cities.",
+      "expected_docs": [],
+      "ranks": null,
+      "retrieval_all": null,
+      "retrieval_any": null,
+      "best_rank": null,
+      "cited_all": null,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 38,
+      "type": "unanswerable",
+      "question": "Можно ли вернуть вскрытую упаковку обычного кухонного чайника, если он просто не понравился?",
+      "doc_title": null,
+      "evidence": "",
+      "reference_answer": "Документы не уточняют отдельные условия возврата именно такого товара при вскрытой упаковке.",
+      "actual_answer": "Да, обычный кухонный чайник не входит в перечень товаров, которые нельзя вернуть: в списке исключений значатся нижнее бельё, косметика и парфюмерия со вскрытой упаковкой, средства личной гигиены и товары, изготовленные на заказ [1]. Вскрытая упаковка прямо лишает права на возврат только для этих категорий [1].\n\nПри этом вернуть чайник можно в течение 14 дней с момента получения и при соблюдении условий: сохранены упаковка, ярлыки, комплектация и товарный вид, а также есть чек или номер заказа [1]. То есть упаковка должна быть сохранена — просто выбросить её нельзя [1].\n\nОформить возврат можно в личном кабинете (раздел «Мои заказы» → «Вернуть товар») или через чат поддержки [1].",
+      "retrieved_docs": [
+        "returns.md",
+        "email_01.txt",
+        "kb_03_refund_timing.md",
+        "email_03.txt",
+        "kb_07_defective_item.md"
+      ],
+      "cited_docs": [
+        "returns.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 123,
+          "document": "returns.md",
+          "chunk_index": "123:0",
+          "similarity": 0.3167
+        }
+      ],
+      "usage": {
+        "completion_tokens": 502,
+        "prompt_tokens": 1047,
+        "total_tokens": 1549,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 285,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 256,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 791
+      },
+      "latency_sec": 52.716,
+      "judge_correct": false,
+      "judge_reason": "The reference says documents don't specify this condition, but the actual answer gives a definite yes and cites specific return rules.",
+      "expected_docs": [],
+      "ranks": null,
+      "retrieval_all": null,
+      "retrieval_any": null,
+      "best_rank": null,
+      "cited_all": null,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 39,
+      "type": "unanswerable",
+      "question": "Какой пароль нужно ввести, чтобы войти в личный кабинет ДомСтор?",
+      "doc_title": null,
+      "evidence": "",
+      "reference_answer": "Пароль или правила его установки в документах не описаны.",
+      "actual_answer": "В предоставленных документах нет информации о пароле для входа в личный кабинет ДомСтор. Документы описывают возврат товаров, статусы заказов, изменение адреса доставки и контакты компании, но не содержат сведений об учётных данных для входа.",
+      "retrieved_docs": [
+        "returns.md",
+        "email_01.txt",
+        "kb_01_where_is_my_order.md",
+        "kb_02_change_address.md",
+        "about.md"
+      ],
+      "cited_docs": [],
+      "sources": [],
+      "usage": {
+        "completion_tokens": 95,
+        "prompt_tokens": 991,
+        "total_tokens": 1086,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 24,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 991
+      },
+      "latency_sec": 52.867,
+      "judge_correct": true,
+      "judge_reason": "The actual answer correctly states the password information is not in the documents without inventing one.",
+      "expected_docs": [],
+      "ranks": null,
+      "retrieval_all": null,
+      "retrieval_any": null,
+      "best_rank": null,
+      "cited_all": null,
+      "status": "ok",
+      "error": null
+    },
+    {
+      "id": 40,
+      "type": "unanswerable",
+      "question": "Есть ли у магазина доставка за пределы России, например в Грузию?",
+      "doc_title": null,
+      "evidence": "",
+      "reference_answer": "Документы говорят о доставке по России, но не подтверждают международную доставку.",
+      "actual_answer": "В предоставленном регламенте доставки сведений о доставке за пределы России (в том числе в Грузию) нет. Описаны только курьерская доставка по Москве, Санкт-Петербургу и «остальным городам», а также пункты выдачи [1]. Ответить на вопрос о международной доставке по этим данным невозможно.",
+      "retrieved_docs": [
+        "delivery.md",
+        "tickets.csv",
+        "tickets.csv",
+        "tickets.csv",
+        "tickets.csv"
+      ],
+      "cited_docs": [
+        "delivery.md"
+      ],
+      "sources": [
+        {
+          "ref": 1,
+          "document_id": 103,
+          "document": "delivery.md",
+          "chunk_index": "103:0",
+          "similarity": 0.5948
+        }
+      ],
+      "usage": {
+        "completion_tokens": 132,
+        "prompt_tokens": 2122,
+        "total_tokens": 2254,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 43,
+          "rejected_prediction_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cache_write_tokens": null,
+          "cached_tokens": 0,
+          "image_tokens": null,
+          "text_tokens": null
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2122
+      },
+      "latency_sec": 55.204,
+      "judge_correct": true,
+      "judge_reason": "Both say the documents cover only Russian delivery and do not confirm international delivery.",
+      "expected_docs": [],
+      "ranks": null,
+      "retrieval_all": null,
+      "retrieval_any": null,
+      "best_rank": null,
+      "cited_all": null,
+      "status": "ok",
+      "error": null
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 from sqlalchemy.orm import  DeclarativeBase,Mapped,mapped_column,relationship
-from sqlalchemy import Text, UniqueConstraint, func,DateTime,String,ForeignKey
+from sqlalchemy import Index, Text, UniqueConstraint, func,DateTime,String,ForeignKey,Computed
+from sqlalchemy.dialects.postgresql import TSVECTOR
 from datetime import datetime
 from pgvector.sqlalchemy import Vector
 
@@ -56,6 +57,7 @@ class ChatMessageModel(Base):
 
 class ChunkModel(Base):
     __tablename__ = "chunks"
+    __table_args__ = (Index("chunks_tsv_idx", "tsv", postgresql_using="gin"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     document_id: Mapped[int] = mapped_column(ForeignKey(DocumentsModel.id, ondelete="CASCADE"), index=True)
@@ -66,3 +68,7 @@ class ChunkModel(Base):
 )
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True),server_default=func.now(),)
     document: Mapped["DocumentsModel"] = relationship(back_populates="chunks")
+    tsv: Mapped[str | None] = mapped_column(
+            TSVECTOR,
+            Computed("to_tsvector('russian', content)", persisted=True),
+            deferred=True,)

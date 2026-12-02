@@ -163,4 +163,4 @@ def run_eval(owner_id: int = 1, path: str = "evals/questions.json", k: int = 5, 
 
 
 if __name__ == "__main__":
-    run_eval(owner_id=2)
+    run_eval(owner_id=4,k=5)
