@@ -392,7 +392,7 @@ async def main(args: argparse.Namespace) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Оценка RAG")
-    parser.add_argument("--questions", default="evals/questions.json")
+    parser.add_argument("--questions", default="evals/holdout.json")
     parser.add_argument("--output", default="evals/results.json")
     parser.add_argument("--owner-id", type=int, default=5)
     parser.add_argument("--limit", type=int, default=5, help="сколько чанков берём из поиска (k)")

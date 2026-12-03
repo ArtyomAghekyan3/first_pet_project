@@ -21,7 +21,7 @@ def process_document(filename, file_bytes, owner_id, session):
         return {"document_id": existing, "filename": filename, "status": "already_exists"}
 
     text = extract_text(filename, file_bytes)
-    chunks = chunk_text(text, chunk_size=800, overlap=100)
+    chunks = chunk_text(text, chunk_size=1600, overlap=100)
     if not chunks:
         raise ValueError("Документ пустой")
     embeddings = embed_texts([c["content"] for c in chunks])
