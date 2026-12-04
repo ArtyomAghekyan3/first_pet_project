@@ -47,10 +47,7 @@ async def stream_response_from_llm(
     # контекст для промпта (заодно сразу нумеруем фрагменты)
     context_parts = []
     for i, (chunk, distance) in enumerate(chunks, start=1):
-        context_parts.append(
-        f"[{i}] (document: {chunk.document.title}, relevance: {1 - distance:.2f})\n"
-        f"{chunk.content}"
-    )
+        context_parts.append(f"[{i}] (document: {chunk.document.title})\n{chunk.content}")
     context = "\n\n".join(context_parts)
 
     # 4. Формируем сообщения для DeepSeek

@@ -1,6 +1,6 @@
 
 
-def chunk_text(text: str, chunk_size: int = 1600, overlap: int = 100) -> list[dict]:
+def chunk_text(text: str, chunk_size: int = 500, overlap: int = 100) -> list[dict]:
     if chunk_size <= 0:
         raise ValueError("chunk_size должен быть > 0")
     if not 0 <= overlap < chunk_size:

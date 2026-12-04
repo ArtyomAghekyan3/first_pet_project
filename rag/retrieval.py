@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session, contains_eager
 from .embeddings import embed_texts
 from moduls import ChunkModel, DocumentsModel
 
-DEFAULT_MODE = os.getenv("SEARCH_MODE", "vector")  # vector | keyword | hybrid | rerank
+DEFAULT_MODE = os.getenv("SEARCH_MODE", "hybrid")  # vector | keyword | hybrid | rerank
 CANDIDATES = 30
 RERANK_POOL = 20  # сколько лучших после RRF отдаём реранкеру
 RRF_K = 60

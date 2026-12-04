@@ -527,3 +527,6 @@ LLM usage: prompt=1372 completion=536 total=1908 time=21.93s
 LLM usage: prompt=2144 completion=173 total=2317 time=23.61s
 LLM usage: prompt=1174 completion=317 total=1491 time=18.06s
 LLM usage: prompt=908 completion=244 total=1152 time=3.89s
+LLM usage: prompt=557 completion=370 total=927 time=2.47s
+LLM usage: prompt=702 completion=423 total=1125 time=2.73s
+LLM usage: prompt=841 completion=140 total=981 time=1.66s

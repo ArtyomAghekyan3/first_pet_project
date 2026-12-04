@@ -5,6 +5,7 @@ from moduls import UsersModel,DocumentsModel
 from typing import Annotated
 from fastapi import Depends, HTTPException
 from security import hash_password_func
+from sqlalchemy.exc import IntegrityError
 
 
 engine=create_engine(settings.database_url,echo=False)
@@ -57,11 +58,15 @@ def delete_user(user_id: int,session:sessionDep):
     return {"message":"User deleted successfully","user_id":user_id}
 
     
-def update_user(user_id: int, data: dict, session: sessionDep):  
+def update_user(user_id: int, data: dict, session: sessionDep):
     user = get_user(user_id=user_id, session=session)
     for field, value in data.items():
         setattr(user, field, value)
-    session.commit()
+    try:
+        session.commit()
+    except IntegrityError:
+        session.rollback()
+        raise HTTPException(status_code=409, detail="Email already exists")
     return user
 
 
