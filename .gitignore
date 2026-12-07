@@ -7,5 +7,3 @@ venv
 venv/
 __pycache__/
 *.py[cod]
-.notes/llm_usage.log
-notes/
